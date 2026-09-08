@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafael — Assessoria Fiscal para MEI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --navy-2:#132B4D;
+    --gold:#C9A227;
+    --paper:#F7F5EF;
+    --ink:#1B2430;
+    --ink-soft:#4A5568;
+    --line:#E4DFD3;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', Georgia, serif;
+    margin:0;
+    font-weight:500;
+    color:var(--navy);
+  }
+  a{color:inherit;}
+  img,svg{display:block;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px;}
+
+  /* HERO */
+  .hero{
+    background: radial-gradient(120% 140% at 15% 10%, var(--navy-2) 0%, var(--navy) 55%, #08172c 100%);
+    color:#fff;
+    padding:88px 28px 96px;
+  }
+  .hero-inner{max-width:960px;margin:0 auto;}
+  .brandmark{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:64px;
+  }
+  .brandmark svg{width:34px;height:34px;}
+  .brandmark span{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    letter-spacing:0.3px;
+    color:#F1EBDA;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(34px, 5.2vw, 58px);
+    line-height:1.12;
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero p{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:18px;
+    color:#CBD3DE;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:36px;
+    background:var(--gold);
+    color:var(--navy);
+    text-decoration:none;
+    font-weight:600;
+    font-size:16px;
+    padding:15px 26px;
+    border-radius:3px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover{background:#DDB93A;transform:translateY(-1px);}
+  .cta svg{width:18px;height:18px;}
+
+  /* SECTION HEADINGS */
+  .section{padding:80px 0;}
+  .section-head{max-width:52ch;margin-bottom:52px;}
+  .kicker{
+    display:block;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);}
+
+  /* SERVICES - alternating rows, not identical cards */
+  .service{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:24px;
+    padding:30px 0;
+    border-top:1px solid var(--line);
+  }
+  .service:last-child{border-bottom:1px solid var(--line);}
+  .service .icon{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .service .icon svg{width:24px;height:24px;stroke:var(--gold);}
+  .service h3{font-size:21px;margin-bottom:8px;}
+  .service p{margin:0;color:var(--ink-soft);font-size:16px;max-width:56ch;}
+
+  /* PROCESS - genuine sequence, numbered is appropriate here */
+  .process{background:var(--navy);color:#fff;}
+  .process .section-head h2{color:#fff;}
+  .process .kicker{color:#9FB0C8;}
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:36px;
+    counter-reset:step;
+  }
+  .step{
+    border-top:2px solid var(--gold);
+    padding-top:18px;
+  }
+  .step .num{
+    font-family:'Fraunces', serif;
+    color:var(--gold);
+    font-size:15px;
+    margin-bottom:10px;
+    display:block;
+  }
+  .step h3{color:#fff;font-size:19px;margin-bottom:8px;}
+  .step p{color:#B9C3D2;margin:0;font-size:15px;}
+
+  /* ABOUT */
+  .about{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about .quote{
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    color:var(--navy);
+    line-height:1.4;
+    border-left:3px solid var(--gold);
+    padding-left:22px;
+  }
+  .about p{color:var(--ink-soft);font-size:16px;}
+
+  /* CONTACT / FOOTER */
+  .contact{
+    background:#EFE9D8;
+    text-align:left;
+  }
+  .contact .box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:28px;
+  }
+  .contact h2{max-width:16ch;font-size:clamp(24px,3vw,32px);}
+  footer{
+    padding:30px 28px;
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (max-width:720px){
+    .steps{grid-template-columns:1fr;}
+    .about{grid-template-columns:1fr;}
+    .contact .box{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="brandmark">
+        <svg viewBox="0 0 60 60" fill="none">
+          <rect x="8" y="6" width="32" height="44" rx="4" stroke="#C9A227" stroke-width="3.2"/>
+          <line x1="16" y1="19" x2="34" y2="19" stroke="#C9A227" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="16" y1="28" x2="34" y2="28" stroke="#C9A227" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="42" cy="42" r="14" fill="#C9A227"/>
+          <path d="M35 42 L40 47 L50 36" stroke="#0B1F3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span>Rafael — Assessoria Fiscal</span>
+      </div>
+      <h1>Seu MEI em dia, <em>sem burocracia.</em></h1>
+      <p>Declaração de IRR, regularização de DASN-SIMEI, DAS atrasado e emissão de notas fiscais — tudo resolvido por alguém que entende do assunto e fala a sua língua.</p>
+      <a class="cta" href="https://wa.me/5573982190036" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">O que eu resolvo</span>
+        <h2>Quatro dores que todo MEI já enfrentou.</h2>
+      </div>
+
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M15 2v5h5"/></svg></div>
+        <div>
+          <h3>Declaração de Imposto de Renda (IRR)</h3>
+          <p>Levantamento de rendimentos, deduções e envio da declaração dentro do prazo, evitando cair na malha fina.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.5-2 8-6.5 8-11V5l-8-3-8 3v6c0 4.5 2.5 9 8 11z"/></svg></div>
+        <div>
+          <h3>Regularização de DASN-SIMEI</h3>
+          <p>Correção e envio da declaração anual do MEI, resolvendo pendências que impedem a emissão de certidões.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div>
+          <h3>DAS atrasado: levantamento e parcelamento</h3>
+          <p>Organizo todas as guias em aberto, calculo o total devido e monto o melhor plano de quitação ou parcelamento.</p>
+        </div>
+      </div>
+
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+        <div>
+          <h3>Emissão de notas fiscais</h3>
+          <p>Notas de produto ou de serviço emitidas corretamente, sem erros que gerem rejeição ou dor de cabeça depois.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Como funciona</span>
+        <h2>Do primeiro contato à sua situação em dia.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Você me conta a situação</h3>
+          <p>Pelo WhatsApp, me explica o que está pendente — mesmo que não saiba exatamente o que precisa.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Eu levanto e organizo tudo</h3>
+          <p>Verifico pendências, valores e prazos, e te devolvo um diagnóstico claro do que precisa ser feito.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Resolvemos juntos</h3>
+          <p>Cuido da execução — declaração, parcelamento ou emissão — e te aviso a cada etapa concluída.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap about">
+      <p class="quote">"Trabalho com quem faz a coisa acontecer no dia a dia — o MEI que vende, presta serviço e não tem tempo de entender de imposto."</p>
+      <div>
+        <p>Atuo diretamente com pequenos empreendedores organizando a parte fiscal que costuma travar o negócio: declarações atrasadas, guias esquecidas, notas emitidas errado. Meu trabalho é traduzir essa burocracia em passos simples e resolver com você, sem enrolação e sem termos difíceis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contato">
+    <div class="wrap box">
+      <h2>Vamos colocar seu MEI em dia?</h2>
+      <a class="cta" href="https://wa.me/5573982190036" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Rafael Assessoria Fiscal</span>
+    <span>Atendimento para MEI em todo o Brasil</span>
+  </footer>
+
+</body>
+</html>
