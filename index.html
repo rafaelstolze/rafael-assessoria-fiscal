@@ -116,6 +116,18 @@
   .service h3{font-size:21px;margin-bottom:8px;}
   .service p{margin:0;color:var(--ink-soft);font-size:16px;max-width:56ch;}
 
+  /* FERRAMENTA - calculadora de hora extra */
+  .tool{padding:0 0 80px;}
+  .tool-box{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px 36px;
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+    padding:32px 34px;border-radius:3px;
+  }
+  .tool-box h2{font-size:clamp(22px,2.8vw,28px);max-width:22ch;}
+  .tool-box p{margin:10px 0 0;color:var(--ink-soft);font-size:16px;max-width:52ch;}
+  .tool-box .cta{margin-top:0;}
+  footer a{color:var(--ink-soft);}
+
   /* PROCESS - genuine sequence, numbered is appropriate here */
   .process{background:var(--navy);color:#fff;}
   .process .section-head h2{color:#fff;}
@@ -251,6 +263,22 @@
     </div>
   </section>
 
+  <section class="tool" id="calculadora">
+    <div class="wrap">
+      <div class="tool-box">
+        <div>
+          <span class="kicker">Ferramenta gratuita · Escala 5x2</span>
+          <h2>Quanto vale a hora extra com a nova jornada?</h2>
+          <p>Com a escala 5x2, o divisor do salário-hora passa de 220 para 210 em 16/12/2026 e para 200 em 16/12/2027. Calcule em segundos, sem cadastro.</p>
+        </div>
+        <a class="cta" href="calculadora-hora-extra.html">
+          Abrir a calculadora
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section process">
     <div class="wrap">
       <div class="section-head">
@@ -298,7 +326,7 @@
 
   <footer>
     <span>Rafael Assessoria Fiscal</span>
-    <span>Atendimento para MEI em todo o Brasil</span>
+    <span><a href="calculadora-hora-extra.html">Calculadora de hora extra</a> · Atendimento para MEI em todo o Brasil</span>
   </footer>
 
 </body>

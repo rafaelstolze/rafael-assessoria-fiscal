@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de hora extra – escala 5x2 (divisores 220, 210 e 200)</title>
+<meta name="description" content="Calcule o valor da hora extra com os novos divisores da escala 5x2: 220, 210 (a partir de 16/12/2026) e 200 (a partir de 16/12/2027). Gratuito, sem cadastro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5EF; --card:#ffffff; --ink:#1B2430; --muted:#4A5568; --line:#E4DFD3;
+    --accent:#0B1F3A; --accent-ink:#ffffff; --accent-soft:#F1EBDA; --gold:#C9A227; --warn:#8a5a00; --warn-soft:#fbefd9;
+    --radius:6px; --font:'Inter',-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  header h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:500;color:var(--accent)}
+  .voltar{display:inline-block;margin-bottom:18px;font-size:.9rem;color:var(--muted);text-decoration:none}
+  .voltar:hover{color:var(--accent);text-decoration:underline}
+  .kpi.main b{color:var(--gold)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+  header h1{font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+  header p{margin:0;color:var(--muted)}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.8rem;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px}
+  h2{font-size:1.15rem;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+  .full{grid-column:1/-1}
+  @media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+  label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+  input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .hint{font-weight:400;font-size:.8rem;color:var(--muted)}
+  .result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  @media (max-width:560px){.result{grid-template-columns:minmax(0,1fr)}}
+  .kpi{background:var(--bg);border-radius:8px;padding:12px}
+  .kpi span{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .kpi b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+  .kpi.main{background:var(--accent);color:var(--accent-ink)}
+  .kpi.main span{color:var(--accent-ink);opacity:.85}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:.92rem}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  tr.atual td{background:var(--accent-soft);font-weight:600}
+  .note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+  .alert{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:.9rem;margin-top:12px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-radius:var(--radius);padding:18px 20px;margin-top:18px}
+  .cta p{margin:0;max-width:440px}
+  .cta a{background:var(--gold);color:var(--accent);font-weight:700;text-decoration:none;border-radius:8px;padding:10px 16px;white-space:nowrap}
+  footer{margin-top:22px;font-size:.8rem;color:var(--muted)}
+  .err{color:#b3261e;font-size:.85rem;min-height:1.2em;margin-top:6px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="voltar" href="./">← Rafael — Assessoria Fiscal</a>
+  <header>
+    <span class="badge">Escala 5x2 · EC 141/2026</span>
+    <h1>Calculadora de hora extra</h1>
+    <p>Veja quanto vale a hora extra com os divisores da nova jornada: 220 (44h), 210 (42h, a partir de 16/12/2026) e 200 (40h, a partir de 16/12/2027).</p>
+  </header>
+
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1">1. Valor das horas extras no mês</h2>
+    <div class="grid">
+      <label>Salário mensal (R$)
+        <input id="salario" inputmode="decimal" placeholder="Ex.: 3.000,00" value="3.000,00">
+      </label>
+      <label>Mês de referência
+        <input id="mes" type="month">
+        <span class="hint">Define o divisor automaticamente.</span>
+      </label>
+      <label>Divisor
+        <select id="divisor">
+          <option value="auto">Automático pelo mês</option>
+          <option value="220">220 (44h semanais)</option>
+          <option value="210">210 (42h semanais)</option>
+          <option value="200">200 (40h semanais)</option>
+          <option value="outro">Outro (previsto em CCT/ACT)</option>
+        </select>
+      </label>
+      <label id="boxOutro" hidden>Divisor da CCT/ACT
+        <input id="divOutro" inputmode="numeric" placeholder="Ex.: 180">
+      </label>
+      <label>Horas extras no mês
+        <input id="horas" inputmode="decimal" placeholder="Ex.: 10:30 ou 10,5" value="10:00">
+        <span class="hint">Aceita horas:minutos (10:30) ou decimal (10,5).</span>
+      </label>
+      <label>Adicional de hora extra
+        <select id="adicional">
+          <option value="50">50% (dias úteis)</option>
+          <option value="100">100% (domingos e feriados)</option>
+          <option value="outro">Outro (previsto em CCT/ACT)</option>
+        </select>
+      </label>
+      <label id="boxAdOutro" hidden>Adicional da CCT/ACT (%)
+        <input id="adOutro" inputmode="decimal" placeholder="Ex.: 60">
+      </label>
+    </div>
+    <div class="err" id="err1" role="alert"></div>
+
+    <div class="result" aria-live="polite">
+      <div class="kpi"><span>Hora normal</span><b id="rHora">–</b></div>
+      <div class="kpi"><span>Hora extra</span><b id="rHE">–</b></div>
+      <div class="kpi main"><span>Total no mês</span><b id="rTotal">–</b></div>
+    </div>
+    <p class="note" id="rDiv"></p>
+
+    <table aria-label="Comparação entre divisores">
+      <thead><tr><th>Divisor</th><th>Hora normal</th><th>Hora extra</th><th>Total no mês</th></tr></thead>
+      <tbody id="comp"></tbody>
+    </table>
+    <p class="note">O salário mensal não muda. Com o divisor menor, cada hora vale mais, e por isso a hora extra fica mais cara para a empresa.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2">2. Quanto deu de hora extra no dia?</h2>
+    <div class="grid">
+      <label>Horas trabalhadas no dia
+        <input id="trab" inputmode="numeric" placeholder="Ex.: 8:40" value="8:40">
+      </label>
+      <label>Jornada diária contratada
+        <select id="jornada">
+          <option value="8:24">8h24 (42h em 5 dias, sem CCT/ACT)</option>
+          <option value="8:00">8h00 (40h em 5 dias)</option>
+          <option value="outra">Outra (prevista em CCT/ACT)</option>
+        </select>
+      </label>
+      <label id="boxJorOutra" hidden>Jornada da CCT/ACT
+        <input id="jorOutra" inputmode="numeric" placeholder="Ex.: 7:20">
+      </label>
+    </div>
+    <div class="err" id="err2" role="alert"></div>
+    <div class="result" aria-live="polite">
+      <div class="kpi main"><span>Hora extra no dia</span><b id="rDia">–</b></div>
+    </div>
+    <div class="alert" id="alerta8h24" hidden>A jornada de 8h24 sem hora extra nos 24 minutos vem de uma decisão provisória (liminar) do STF nas ADIs 8041 e 8042, válida até 15/12/2027 para quem não tem acordo ou convenção coletiva. O julgamento final ainda pode mudar essa regra.</div>
+  </section>
+
+  <div class="cta">
+    <p><b>Sua empresa tem funcionário registrado?</b> A escala 5x2 começa em 16/12/2026. Posso ajudar a ajustar a jornada, a folha e o eSocial.</p>
+    <a href="https://wa.me/5573982190036?text=Ol%C3%A1%2C%20Rafael!%20Vi%20a%20calculadora%20de%20hora%20extra%20e%20quero%20ajuda%20com%20a%20escala%205x2%20da%20minha%20empresa." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+
+  <footer>
+    <p>Fórmula: salário mensal ÷ divisor = hora normal; hora normal × (1 + adicional) = hora extra. Os valores são estimativas e não incluem reflexos em DSR, férias e 13º, nem adicional noturno ou de insalubridade. Se a convenção ou o acordo coletivo prevê divisor menor, ele prevalece.</p>
+    <p>Base: Emenda Constitucional nº 141/2026; Decreto nº 13.173/2026, art. 5º (divisores 210 e 200); Portaria MTE nº 2.041/2026. Os cálculos são feitos no seu navegador: nenhum dado é enviado ou guardado.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var brl = function(n){ return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+
+  // "3.000,00" -> 3000 ; "3000.5" -> 3000.5
+  function parseMoney(s){
+    s = String(s||"").replace(/R\$|\s/g,"");
+    if(!s) return NaN;
+    if(s.indexOf(",") >= 0) s = s.replace(/\./g,"").replace(",",".");
+    return Number(s);
+  }
+  // "10:30" -> 10.5 ; "10,5" -> 10.5 ; "8h40" -> 8.666...
+  function parseHoras(s){
+    s = String(s||"").trim().toLowerCase().replace("h",":").replace(/min$/,"");
+    if(!s) return NaN;
+    if(s.indexOf(":") >= 0){
+      var p = s.split(":"), h = Number(p[0]||0), m = Number(p[1]||0);
+      if(!isFinite(h) || !isFinite(m) || m < 0 || m >= 60) return NaN;
+      return h + m/60;
+    }
+    return Number(s.replace(",","."));
+  }
+  function fmtHM(h){
+    var t = Math.round(h*60), hh = Math.floor(t/60), mm = t%60;
+    return hh + "h" + String(mm).padStart(2,"0");
+  }
+  // Divisor pela data (Decreto 13.173/2026, art. 5º)
+  function divisorDoMes(ym){
+    if(!ym) return 220;
+    var ultimoDia = new Date(Number(ym.slice(0,4)), Number(ym.slice(5,7)), 0).getDate();
+    // Mês da virada (dezembro): usa o divisor que vale a partir do dia 16
+    var ref = ym + "-" + String(Math.min(16, ultimoDia)).padStart(2,"0");
+    if(ref >= "2027-12-16") return 200;
+    if(ref >= "2026-12-16") return 210;
+    return 220;
+  }
+  function calc(sal, div, ad, horas){
+    var hora = sal/div, he = hora*(1+ad/100);
+    return { hora:hora, he:he, total:Math.round(he*horas*100)/100 };
+  }
+
+  var hoje = new Date();
+  $("mes").value = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0");
+
+  function atualiza1(){
+    $("boxOutro").hidden = $("divisor").value !== "outro";
+    $("boxAdOutro").hidden = $("adicional").value !== "outro";
+    var sal = parseMoney($("salario").value);
+    var horas = parseHoras($("horas").value);
+    var ad = $("adicional").value === "outro" ? parseMoney($("adOutro").value) : Number($("adicional").value);
+    var dv = $("divisor").value, div, origem;
+    if(dv === "auto"){
+      div = divisorDoMes($("mes").value);
+      origem = "Divisor " + div + ", definido pelo mês de referência.";
+      if($("mes").value === "2026-12" || $("mes").value === "2027-12") origem += " Atenção: horas extras feitas até o dia 15 deste mês ainda usam o divisor anterior (" + (div === 210 ? 220 : 210) + ").";
+    }
+    else if(dv === "outro"){ div = Number($("divOutro").value); origem = "Divisor " + div + ", previsto em CCT/ACT."; }
+    else { div = Number(dv); origem = "Divisor " + div + ", escolhido manualmente."; }
+
+    var erro = "";
+    if(!(sal > 0)) erro = "Informe o salário mensal.";
+    else if(!(div > 0)) erro = "Informe um divisor válido.";
+    else if(!(horas >= 0)) erro = "Informe as horas extras (ex.: 10:30).";
+    else if(!(ad >= 0)) erro = "Informe o adicional em %.";
+    $("err1").textContent = erro;
+    if(erro){ ["rHora","rHE","rTotal"].forEach(function(k){ $(k).textContent = "–"; }); $("comp").innerHTML = ""; $("rDiv").textContent = ""; return; }
+
+    var r = calc(sal, div, ad, horas);
+    $("rHora").textContent = brl(r.hora);
+    $("rHE").textContent = brl(r.he);
+    $("rTotal").textContent = brl(r.total);
+    $("rDiv").textContent = origem + " " + fmtHM(horas) + " de hora extra com adicional de " + ad.toLocaleString("pt-BR") + "%.";
+
+    var base = calc(sal, 220, ad, horas).total;
+    var linhas = [[220,"220 (44h)"],[210,"210 (42h)"],[200,"200 (40h)"]];
+    $("comp").innerHTML = linhas.map(function(l){
+      var x = calc(sal, l[0], ad, horas), dif = x.total - base;
+      return '<tr class="' + (l[0] === div ? "atual" : "") + '"><td>' + l[1] + '</td><td>' + brl(x.hora) + '</td><td>' + brl(x.he) + '</td><td>' + brl(x.total) + (dif > 0.004 ? ' <span class="hint">(+' + brl(dif) + ')</span>' : '') + '</td></tr>';
+    }).join("");
+  }
+
+  function atualiza2(){
+    $("boxJorOutra").hidden = $("jornada").value !== "outra";
+    $("alerta8h24").hidden = $("jornada").value !== "8:24";
+    var trab = parseHoras($("trab").value);
+    var jor = parseHoras($("jornada").value === "outra" ? $("jorOutra").value : $("jornada").value);
+    var erro = "";
+    if(!(trab >= 0)) erro = "Informe as horas trabalhadas (ex.: 8:40).";
+    else if(!(jor > 0)) erro = "Informe a jornada contratada (ex.: 7:20).";
+    $("err2").textContent = erro;
+    if(erro){ $("rDia").textContent = "–"; return; }
+    var extra = Math.max(0, Math.round((trab - jor)*60));
+    $("rDia").textContent = extra === 0 ? "Nenhuma" : (extra >= 60 ? fmtHM(extra/60) : extra + " minutos");
+  }
+
+  ["salario","mes","divisor","divOutro","horas","adicional","adOutro"].forEach(function(id){ $(id).addEventListener("input", atualiza1); $(id).addEventListener("change", atualiza1); });
+  ["trab","jornada","jorOutra"].forEach(function(id){ $(id).addEventListener("input", atualiza2); $(id).addEventListener("change", atualiza2); });
+  atualiza1(); atualiza2();
+
+  // Exposto só para testes automatizados
+  window.__calcHE = { parseMoney:parseMoney, parseHoras:parseHoras, divisorDoMes:divisorDoMes, calc:calc };
+})();
+</script>
+</body>
+</html>
